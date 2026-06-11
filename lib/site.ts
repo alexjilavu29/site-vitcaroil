@@ -13,15 +13,12 @@ export const site = {
   // [PLACEHOLDER] — înlocuiți cu domeniul real după achiziție
   url: "https://vitcaroil.ro",
 
-  // [PLACEHOLDER] — număr de telefon real al firmei
-  phone: "+40 700 000 000",
-  phoneHref: "tel:+40700000000",
+  phone: "+40 744 858 191",
+  phoneHref: "tel:+40744858191",
 
-  // [PLACEHOLDER] — adresă de email reală
-  email: "office@vitcaroil.ro",
+  email: "vitcaroil.gl@gmail.com",
 
-  // [PLACEHOLDER] — număr WhatsApp real (format internațional, fără spații)
-  whatsapp: "40700000000",
+  whatsapp: "40744858191",
 
   // [PLACEHOLDER] — profil Instagram real
   instagram: "https://www.instagram.com/vitcaroil",
