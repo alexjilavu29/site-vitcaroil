@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  /* Verde petrol — culoarea principală a brandului */
+  --color-petrol-50: #eef6f4;
+  --color-petrol-100: #d8eae5;
+  --color-petrol-200: #b2d5cc;
+  --color-petrol-300: #7fb8ab;
+  --color-petrol-400: #4d9686;
+  --color-petrol-500: #2e7a6a;
+  --color-petrol-600: #1d6052;
+  --color-petrol-700: #154c41;
+  --color-petrol-800: #0d3a32;
+  --color-petrol-900: #082b25;
+  --color-petrol-950: #041d19;
+
+  /* Auriu mat — accentul brandului */
+  --color-gold-50: #fbf7ec;
+  --color-gold-100: #f4ead0;
+  --color-gold-200: #e9d6a3;
+  --color-gold-300: #ddc076;
+  --color-gold-400: #d2ab53;
+  --color-gold-500: #c7a14a;
+  --color-gold-600: #a8842f;
+  --color-gold-700: #866826;
+  --color-gold-800: #6b5322;
+  --color-gold-900: #57441f;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", monospace;
+
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-sheen: sheen 7s ease-in-out infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-drip: drip 3.2s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes sheen {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes drip {
+    0% { transform: translateY(-4px) scale(0.92); opacity: 0; }
+    35% { opacity: 1; }
+    100% { transform: translateY(14px) scale(1); opacity: 0; }
+  }
+}
+
+::selection {
+  background-color: var(--color-gold-400);
+  color: var(--color-petrol-950);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+/* Titluri cu fontul display */
+.font-display {
+  letter-spacing: -0.02em;
+}
+
+/* Text cu „luciu de ulei" — gradient auriu animat */
+.text-sheen {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-gold-600) 0%,
+    var(--color-gold-300) 28%,
+    var(--color-gold-500) 50%,
+    var(--color-gold-200) 72%,
+    var(--color-gold-600) 100%
+  );
+  background-size: 220% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: var(--animate-sheen);
+}
+
+/* Eticheta tehnică — stilul „kicker" monospace */
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Apariție la scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-marquee,
+  .text-sheen,
+  .animate-float,
+  .animate-drip {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Fundal cu linii de curgere (flux de ulei) pentru secțiunile întunecate */
+.bg-flow {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 70% 0%, rgba(199, 161, 74, 0.08), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 10% 100%, rgba(46, 122, 106, 0.18), transparent 60%);
+}
+
+/* Caroiaj tehnic discret */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(13, 58, 50, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 58, 50, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(199, 161, 74, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(199, 161, 74, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Banda marquee se oprește la hover */
+.marquee-track {
+  animation: var(--animate-marquee);
+  will-change: transform;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
